@@ -1,4 +1,4 @@
-const prefix='aqida-bty1-shell-',build=prefix+'aero-1'
+const prefix='aqida-bty1-shell-',build=prefix+'chapters-2'
 const files=['index.html','app.webmanifest','aqida-180.png','aqida-192.png','aqida-512.png']
 self.addEventListener('install',e=>e.waitUntil(caches.open(build).then(c=>c.addAll(files.map(x=>new Request(x,{cache:'reload'})))).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==build).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
